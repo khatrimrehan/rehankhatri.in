@@ -1,5 +1,5 @@
 import Lenis from "lenis";
-import { box, touch } from "../../scroll/scroller";
+import { box } from "../../scroll/scroller";
 import { stopTravel } from "../../scroll/scrollTo";
 import { useLayoutEffect } from "react";
 import gsap from "gsap";
@@ -9,10 +9,12 @@ gsap.registerPlugin(ScrollTrigger);
 // Don't recalculate when a phone's address bar shows or hides.
 ScrollTrigger.config({ ignoreMobileResize: true });
 
+
 // Global lenis reference for programmatic scroll / stop / start control across components
-let globalLenis = null;
+// eslint-disable-next-line react-refresh/only-export-components
 export const getLenis = () => globalLenis;
 
+let globalLenis = null;
 // This sibling mounts before the route's ScrollTriggers. Both nodes already
 // exist in the DOM when its layout effect runs.
 function ScrollSetup({ locked }) {
