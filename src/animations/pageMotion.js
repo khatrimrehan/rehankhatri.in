@@ -9,24 +9,27 @@ gsap.registerPlugin(ScrollTrigger);
 // Keep the illustrated elements and the user's draggable prints independent.
 export function pageMotion(root) {
   const mm = gsap.matchMedia();
+  let stInstances = [];
   mm.add("(prefers-reduced-motion: no-preference)", () => {
     const scroller = box();
     viewportReveal(root, scroller);
     const enter = (selector, from, end = "top 62%", to = {}) => {
       root.querySelectorAll(selector).forEach((node, i) => {
         const initial = typeof from === "function" ? from(i) : from;
-        gsap.fromTo(node, initial, {
+        const tween = gsap.fromTo(node, initial, {
           ...Object.fromEntries(Object.keys(initial).map(key => [key, key === "scale" ? 1 : 0])),
           ...to, ease:"power3.out",
           scrollTrigger:{trigger:node, scroller, start:"clamp(top 85%)", end:`clamp(${end})`, scrub:true, invalidateOnRefresh:true}
         });
+        if (tween.scrollTrigger) stInstances.push(tween.scrollTrigger);
       });
     };
     const exit = (selector, to) => {
       root.querySelectorAll(selector).forEach(node => {
-        gsap.to(node, {...to, ease:"power3.out",scrollTrigger:{
+        const tween = gsap.to(node, {...to, ease:"power3.out",scrollTrigger:{
           trigger:node,scroller,start:"top 35%",end:"bottom top",scrub:true
         }});
+        if (tween.scrollTrigger) stInstances.push(tween.scrollTrigger);
       });
     };
 
@@ -59,5 +62,8 @@ export function pageMotion(root) {
     enter(".study-palette i",i=>({scale:.8,y:12+i*8}),"top 78%");
     enter(".study nav a:first-child",{xPercent:-6},"top 80%");
   });
-  return () => mm.revert();
+  return () => {
+    stInstances.forEach(st => st.kill(true));
+    mm.revert();
+  };
 }

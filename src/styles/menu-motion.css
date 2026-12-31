@@ -2,39 +2,49 @@
    CSS reverses from the current position even during a rapid toggle. */
 [data-menu] {
   --push: calc(-100% - 2.3svh - 2px);
-  --slide: 320ms;
-  --curve: cubic-bezier(.22,.72,.2,1);
+  --slide: 0.35s;
+  --curve: cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (min-width:48rem) {
   [data-menu] { --push: min(-38%, -340px); }
 }
-[data-menu="open"] { --slide: 390ms; }
+[data-menu="open"] { --slide: 0.35s; }
+[data-menu="closed"] { --slide: 0.25s; }
 [data-menu] > .noir-home {
   transform: translate3d(0,0,0) rotate(0deg);
   transition: transform var(--slide) var(--curve);
+  will-change: transform;
 }
 [data-menu="open"] > .noir-home {
   transform: translate3d(var(--push),0,0) rotate(-2.5deg);
 }
 [data-menu] > .menu-panel {
-  transform: translate3d(8%,0,0);
-  transition: transform var(--slide) var(--curve);
+  transform: translate3d(8%,0,0) scaleY(0.98);
+  opacity: 0;
+  transition: transform var(--slide) var(--curve), opacity var(--slide) var(--curve);
+  will-change: transform, opacity;
 }
-[data-menu="open"] > .menu-panel { transform: translate3d(0,0,0); }
+[data-menu="open"] > .menu-panel {
+  transform: translate3d(0,0,0) scaleY(1);
+  opacity: 1;
+}
 [data-menu] .menu-panel :is(.nav-item, .menu-details > .menu-details) {
   opacity: 0;
-  transform: translate3d(22px,0,0);
-  transition: opacity 130ms ease-out, transform 180ms ease-out, color 180ms;
+  transform: translate3d(0,16px,0);
+  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
 }
 [data-menu="open"] .menu-panel :is(.nav-item, .menu-details > .menu-details) {
   opacity: 1;
   transform: translate3d(0,0,0);
-  transition: opacity 190ms ease-out var(--enter,40ms),
-              transform 255ms var(--curve) var(--enter,40ms), color 180ms;
+  transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1) var(--enter, 0.04s),
+              transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) var(--enter, 0.04s);
 }
-.menu-panel .nav-item:nth-child(2) { --enter: 75ms; }
-.menu-panel .nav-item:nth-child(3) { --enter: 110ms; }
-.menu-panel .menu-details > .menu-details { --enter: 125ms; }
+.menu-panel .nav-item:nth-child(1) { --enter: 0.04s; }
+.menu-panel .nav-item:nth-child(2) { --enter: 0.08s; }
+.menu-panel .nav-item:nth-child(3) { --enter: 0.12s; }
+.menu-panel .nav-item:nth-child(4) { --enter: 0.16s; }
+.menu-panel .menu-details > .menu-details { --enter: 0.2s; }
 @media (prefers-reduced-motion: reduce) {
   [data-menu] > .noir-home, [data-menu] > .menu-panel,
   [data-menu] .menu-panel * { transition: none !important; }

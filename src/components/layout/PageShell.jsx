@@ -12,6 +12,16 @@ export default function PageShell({ children, locked = false }) {
   const menu = useRef(null);
 
   useLayoutEffect(() => {
+    if (!isOpen) return;
+    const pauseEvent = new CustomEvent("portfolio:pause-canvas", { detail: true });
+    window.dispatchEvent(pauseEvent);
+    return () => {
+      const resumeEvent = new CustomEvent("portfolio:pause-canvas", { detail: false });
+      window.dispatchEvent(resumeEvent);
+    };
+  }, [isOpen]);
+
+  useLayoutEffect(() => {
     const page = website.current;
     let last = pageY(), travel = 0, direction = 0;
     const header = () => {

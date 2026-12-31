@@ -44,7 +44,7 @@ export default function Introduction({ children }) {
 
       // CSS sticky holds the screen, which never jitters like a JS pin.
       const stage = track.current, spacer = scroller.current;
-      const screens = matchMedia("(pointer: coarse)").matches ? 1.4 : 2.0;
+      const screens = matchMedia("(pointer: coarse)").matches ? 1.65 : 2.0;
       const setHeight = () => {
         if (!isReturning()) spacer.style.height = Math.round(stage.offsetHeight * screens) + "px";
       };
@@ -91,7 +91,7 @@ export default function Introduction({ children }) {
           trigger: spacer,
           start: "top top",
           end: "bottom bottom",
-          scrub: true,
+          scrub: 0.45,
         },
       });
       tl.to(state, { p: 1, duration: 3, onUpdate: paint }, 0)
