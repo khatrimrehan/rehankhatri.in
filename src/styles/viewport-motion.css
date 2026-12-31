@@ -1,0 +1,10 @@
+/* The header shows at the top of a page only. It never slides back mid-page. */
+.noir-home.is-nav-floating > .noir-header {
+  transform:translateY(-110%);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+/* Back to top shows everything while it glides past. */
+.returning-top [data-cine] {opacity:1!important; translate:none!important; rotate:none!important; scale:none!important}

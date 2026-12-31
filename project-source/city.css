@@ -1,0 +1,77 @@
+main.city{color-scheme:dark;background:#0c1422;color:#edf4ff;padding:0 max(5vw,(100vw - 1190px)/2) 10px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.city header{padding:18px 0;margin:0;border-color:#29394e}
+.city .brand{font-size:26px}
+.city .brand svg,.city-title svg{color:#73b6fc}
+.city .brand svg{width:32px;height:32px}
+.city form{position:relative;margin-left:auto}
+.city input,.city header button{background:#131f30;border:1px solid #29394e}
+.city input{width:clamp(185px,24vw,340px);padding-left:42px;max-width:100%}
+.city form>button{position:absolute;left:0;border:0;background:none;padding:12px;color:#99aecb}
+.city .matches{position:absolute;top:108%;right:0;width:max(100%,250px);padding:6px;background:#131f30;z-index:2;border-radius:8px;box-shadow:0 8px 30px #20335222}
+.city .matches button{display:block;text-align:left;width:100%;border:none}
+.city-title,.city h1,.reading,.city .metrics,.city .metrics span,.legend,.legend span{display:flex;align-items:center;gap:9px}
+.city-title{justify-content:space-between;margin:28px 0 20px}
+.city h1{font:600 29px/1.2 G;letter-spacing:-.045em;overflow-wrap:anywhere}
+.city-title span,.reading span,.city .metrics span,.source,.legend{color:#a2b5cd;font-size:15px}
+.city section{border:1px solid #29394e;background:#131f30;border-radius:12px;padding:26px 36px}
+.conditions{display:flex;align-items:center;justify-content:space-between}
+.reading{gap:24px}
+.reading>svg{width:80px;height:80px;color:#73b6fc}
+.city .sun{color:#ffc063}
+.reading strong{font:500 88px/1.14 G;letter-spacing:-.06em}
+.city h2{font:600 23px/1.4 G;letter-spacing:-.04em}
+.city .metrics{gap:0}
+.city .metrics>div{border-left:1px solid #29394e;padding-left:4vw;width:16vw;max-width:230px}
+.city .metrics svg{width:17px}
+.city .metrics b{display:block;font:500 29px G;letter-spacing:-.05em;margin-top:6px}
+.city .week{margin-top:20px;padding:24px 32px 28px}
+.legend{gap:20px}
+.legend span:before{content:'';width:10px;height:10px;border-radius:50%;background:#73b6fc}
+.legend span:last-child:before{background:#99aecb}
+.series{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin:24px 0 12px;padding-top:20px;border-top:1px solid #29394e}
+.series span{display:block;margin-bottom:10px;font-weight:500}
+.series svg{width:29px;height:29px;stroke-width:1.65;color:#99aecb}
+.plot{height:clamp(172px,25vh,310px);position:relative}
+.plot svg{width:100%;height:100%;position:absolute;inset:0}
+.plot div{position:absolute;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);background:#73b6fc;border:2px solid #131f30;color:#73b6fc}
+.plot .low{background:#99aecb;color:#99aecb}
+.plot span{position:absolute;left:50%;transform:translateX(-50%);bottom:9px;font-weight:600;font-size:17px}
+.plot .low span{bottom:auto;top:10px;font-weight:500}
+.source{margin:8px 0;font-size:13px}
+.source button{border:none;padding:0;color:#73b6fc}
+.city [role=status]:not(:empty){padding:10px 0}
+@media(max-width:850px){
+ .city header{padding:14px 0}
+ .city .brand{font-size:19px;gap:5px}
+ .city .brand svg{width:24px}
+ .city form{min-width:0}
+ .city input{padding-left:31px}
+ .city form>button{padding:7px}
+ .city-title{margin:20px 0 14px}
+ .city h1{font-size:21px;gap:4px}
+ .city h1 svg{width:17px}
+ .city-title span,.legend,.city .metrics span,.source{font-size:12px}
+ .city section,.city .week{padding:16px}
+ .conditions{display:block}
+ .reading{gap:15px}
+ .reading>svg{width:42px;height:42px}
+ .reading strong{font-size:57px}
+ .reading span{font-size:12px}
+ .city h2{font-size:17px}
+ .city .metrics{border-top:1px solid #29394e;margin-top:14px;padding-top:12px;gap:16px}
+ .city .metrics>div{width:50%;padding-left:14px;max-width:none}
+ .city .metrics>div:first-child{border:none;padding:0}
+ .city .metrics b{font-size:21px;margin-top:0}
+ .city .week{margin-top:14px;padding:14px 8px}
+ .week .row{padding:0 7px}
+ .legend{gap:10px}
+ .legend span{gap:5px}
+ .legend span:before{width:7px;height:7px}
+ .series{margin:12px 0 4px;padding-top:12px;font-size:12px}
+ .series svg{width:19px;height:19px}
+ .series span{margin-bottom:4px}
+ .plot{height:150px}
+ .plot span{font-size:13px}
+ .source{margin:0;font-size:11px}
+}
+@media(max-width:370px){.reading{gap:9px}.reading strong{font-size:44px}.city h2{font-size:15px}.city header{gap:4px}.city .brand{font-size:16px}.city input{font-size:12px}}

@@ -1,0 +1,27 @@
+import assert from "node:assert/strict";
+import {env} from "node:process";
+import contact from "../api/contact.js";
+const headers={host:"example.test",origin:"https://example.test","content-type":"application/json"};
+const body={name:"Test Person",email:"sender@example.test",project:"say hello",note:"Test message",timing:""};
+const response={setHeader(){},status(code){return {json(){return code}}}};
+const post=(changes={},overrides={})=>contact({headers,method:"POST",body:{...body,...changes},...overrides},response);
+delete env.RESEND_API_KEY;
+assert.equal(await post(),503);
+env.RESEND_API_KEY="mock";
+env.CONTACT_FROM="test@example.test";
+assert.equal(await post({website:"spam"}),400);
+assert.equal(await post({name:" "}),400);
+assert.equal(await post({email:"test"}),400);
+assert.equal(await post({note:"A".repeat(601)}),400);
+assert.equal(await post({},{headers:{...headers,origin:"https://other.test"}}),403);
+globalThis.fetch=async()=>({ok:false});
+assert.equal(await post(),502);
+globalThis.fetch=async(url,req)=>{
+ const msg=JSON.parse(req.body);
+ assert.deepEqual(msg.to,["work@rehankhatri.in"]);
+ assert.equal(msg.reply_to,body.email);
+ return {ok:true,json:async()=>({id:"mock"})};
+};
+assert.equal(await post(),200);
+assert.equal(await post(),200);
+assert.equal(await post(),429);

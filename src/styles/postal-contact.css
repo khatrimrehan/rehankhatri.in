@@ -1,0 +1,583 @@
+* {
+  box-sizing: border-box;
+}
+:host {
+  color-scheme: dark;
+  --white: #eeede8;
+  --ink: #050507;
+  --line: #ffffff3d;
+}
+:host {
+  margin: 0;
+  background: var(--ink);
+  color: var(--white);
+  font:
+    16px "RK Grotesk",
+    sans-serif;
+}
+main {
+  min-height: 100svh;
+  padding: clamp(32px, 4vw, 100px) 5vw;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: 100%;
+  gap: 4vw;
+  isolation: isolate;
+  position: relative;
+  overflow: clip;
+}
+main:before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  background:
+    url(../assets/about-grain.png),
+    radial-gradient(ellipse at 72% 45%, #494951, transparent 68%);
+  opacity: 0.11;
+  z-index: -1;
+  mask-image: linear-gradient(transparent, #000 22% 80%, transparent);
+}
+button,
+a,
+textarea,
+input {
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  border: none;
+  letter-spacing: inherit;
+  text-decoration: none;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border-radius: 0;
+}
+button,
+a {
+  cursor: pointer;
+  transition:
+    transform 0.32s,
+    background 0.32s,
+    color 0.32s;
+}
+button:focus-visible,
+a:focus-visible,
+.strip:focus-within {
+  outline: 1px dashed var(--white);
+  outline-offset: 5px;
+}
+header,
+.track,
+.controls,
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5vw;
+}
+.label,
+.micro,
+.track,
+.sub {
+  font:
+    clamp(11px, 0.95vw, 19px)/1.45 "RK Mono",
+    monospace;
+  letter-spacing: 0.015em;
+  margin: 0;
+}
+.label {
+  font-size: clamp(14px, 1.12vw, 22px);
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid #888;
+  padding-bottom: 0.5em;
+}
+.track {
+  color: #aeaeaf;
+  gap: 1em;
+}
+.meter {
+  display: flex;
+  gap: 4px;
+}
+.meter b {
+  width: 1.7em;
+  height: 3px;
+  background: var(--line);
+  transition: background 0.4s;
+}
+.meter .lit {
+  background: var(--white);
+}
+form {
+  align-self: center;
+  justify-self: center;
+  width: 79vw;
+  min-width: 0;
+  margin: 0 auto 4vw;
+}
+.letter {
+  font-size: clamp(27px, 4.15vw, 90px);
+  line-height: 1.38;
+  letter-spacing: -0.054em;
+  margin: 2vw 0 0;
+  overflow-wrap: anywhere;
+}
+.strip {
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr);
+  vertical-align: baseline;
+  align-items: baseline;
+  max-width: 95%;
+  font:
+    italic 1.035em/1.18 "RK Editorial",
+    Georgia,
+    serif;
+  letter-spacing: -0.03em;
+  color: #101012;
+  background: var(--white);
+  padding: 0 0.22em 0.07em;
+  transform: rotate(-2deg);
+  margin: 0.05em 0.06em;
+  transition:
+    transform 0.32s,
+    background 0.32s;
+}
+.strip:hover,
+.strip:focus-within,
+.filled {
+  transform: none;
+  background: #fff;
+}
+.strip input,
+.measure {
+  grid-area: 1/1;
+  width: 100%;
+  min-width: 0;
+  line-height: 1.18;
+  white-space: pre;
+}
+.measure {
+  visibility: hidden;
+  width: auto;
+  padding-right: 0.12em;
+  pointer-events: none;
+}
+.strip input {
+  width: 0;
+  min-width: 100%;
+  outline: 0;
+  caret-color: #111;
+  color-scheme: light;
+}
+.strip input::placeholder {
+  color: #19191b;
+  opacity: 1;
+}
+.strip input:autofill {
+  -webkit-text-fill-color: #111;
+  box-shadow: 0 0 0 3em #fff inset;
+}
+.strip button {
+  line-height: 1.18;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.strip:has(button):hover {
+  transform: rotate(1deg) translateY(-0.05em);
+}
+.controls {
+  margin-top: 4.3vw;
+  justify-content: flex-start;
+  gap: 2.3vw;
+  font:
+    clamp(15px, 1.25vw, 26px) "RK Grotesk",
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5em;
+  padding: 0.87em 1.35em;
+  background: var(--white);
+  color: #111;
+  border-radius: 50px;
+  white-space: nowrap;
+}
+.cta:hover {
+  transform: translateY(-3px);
+  background: white;
+}
+.cta span {
+  transition: transform 0.36s;
+}
+.cta:hover span {
+  transform: rotate(45deg);
+}
+#extra,
+.link {
+  min-height: 44px;
+}
+.link:hover,
+#extra:hover {
+  color: #aaa;
+}
+textarea {
+  width: min(100%, 68ch);
+  margin-top: 1.5em;
+  display: block;
+  resize: vertical;
+  outline: none;
+  font:
+    clamp(18px, 1.65vw, 34px)/1.45 "RK Grotesk",
+    sans-serif;
+  letter-spacing: -0.03em;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.55em;
+}
+textarea:focus {
+  border-color: var(--white);
+}
+dialog {
+  width: min(92vw, 650px);
+  max-height: 90svh;
+  border: 0;
+  background: #141416;
+  color: var(--white);
+  padding: clamp(24px, 3vw, 50px);
+}
+dialog::backdrop {
+  background: #050507cc;
+  backdrop-filter: blur(9px);
+}
+.line button {
+  font-size: 28px;
+  width: 40px;
+  height: 40px;
+  text-align: center;
+}
+h2 {
+  font:
+    400 clamp(28px, 3vw, 56px)/1.04 "RK Grotesk",
+    sans-serif;
+  letter-spacing: -0.058em;
+  margin: 0.65em 0;
+}
+.opt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  font-size: clamp(20px, 2.15vw, 33px);
+  letter-spacing: -0.044em;
+  border-top: 1px solid var(--line);
+  padding: 0.5em 0;
+  transition:
+    padding 0.26s,
+    background 0.26s;
+}
+.opt:hover,
+.opt.selected {
+  padding-left: 0.38em;
+  background: #ffffff0b;
+}
+.opt span {
+  font:
+    12px "RK Mono",
+    monospace;
+  margin-right: 10px;
+}
+#text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: clamp(19px, 1.85vw, 29px);
+  letter-spacing: -0.025em;
+  line-height: 1.43;
+}
+dialog .controls {
+  margin-top: 1.5em;
+  gap: 1.4em;
+  flex-wrap: wrap;
+}
+.sub {
+  font-size: 12px;
+  color: #aaa;
+  margin-top: 1em;
+}
+[hidden] {
+  display: none !important;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 15px;
+    filter: blur(4px);
+  }
+}
+@media (max-width: 768px) {
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      translate: 0 14px;
+      filter: none;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  main.arrived form > *:not([hidden]),
+  dialog[open] {
+    animation: reveal 0.5s cubic-bezier(0.2, 0.75, 0.2, 1) backwards;
+  }
+  .letter {
+    animation-delay: 0.07s;
+  }
+  .controls {
+    animation-delay: 0.15s;
+  }
+  .opt {
+    animation: reveal 0.35s var(--delay) backwards;
+  }
+}
+@media (max-width: 760px) {
+  main {
+    padding: 7vw 6vw;
+    gap: 11vw;
+  }
+  form {
+    width: 100%;
+    margin: 0 auto 9vw;
+  }
+  .letter {
+    font-size: 7.8vw;
+    line-height: 1.55;
+    margin-top: 5vw;
+  }
+  .controls {
+    margin-top: 9vw;
+    gap: 5vw;
+  }
+  .cta {
+    gap: 1em;
+    padding: 0.86em 1.1em;
+  }
+  .micro,
+  .track {
+    font-size: 11px;
+  }
+  .meter b {
+    width: 1.45em;
+  }
+  .strip {
+    max-width: 93%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.unit {
+  display: inline-block;
+  position: relative;
+  padding-right: 0.36em;
+  max-width: 100%;
+  white-space: nowrap;
+}
+.unit .strip {
+  max-width: 100%;
+  margin-inline: 0;
+  white-space: normal;
+}
+.unit::after {
+  position: absolute;
+  right: 0.04em;
+  bottom: 0.05em;
+  content: ".";
+}
+label.strip.filled:not(:focus-within) .measure {
+  visibility: visible;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+label.strip.filled:not(:focus-within) input {
+  opacity: 0;
+}
+@media (max-width: 760px) {
+  label.strip.filled:has(input[type="email"]) {
+    font-size: 0.87em;
+  }
+}
+
+.strip {
+  border-radius: 0.13em;
+  margin-block: 0.13em;
+}
+.letter {
+  line-height: 1.65;
+}
+@media (max-width: 760px) {
+  .letter {
+    line-height: 1.78;
+  }
+  .strip {
+    margin-block: 0.11em;
+  }
+}
+.postal-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.07;
+  mask-image: linear-gradient(transparent, #000 14%, #000 85%, transparent);
+}
+.postal-bg svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.postal-bg .postmark {
+  transform-origin: 1110px 210px;
+  animation: postfloat 14s ease-in-out infinite alternate;
+}
+@keyframes postfloat {
+  to {
+    transform: translate(-12px, 9px) rotate(3deg);
+  }
+}
+@media (max-width: 760px) {
+  .postal-bg svg {
+    width: 180%;
+    left: -40%;
+  }
+  .postal-bg {
+    opacity: 0.05 ;
+  }
+}
+
+:host {
+  display: block;
+  width: 100%;
+}
+dialog {
+  margin: auto;
+}
+main {
+  width: 100%;
+}
+.label {
+  font:
+    clamp(14px, 1.12vw, 22px)/1.45 "RK Mono",
+    monospace;
+  margin: 0;
+  letter-spacing: 0.03em;
+}
+:host .strip {
+  padding-bottom: 0.12em;
+}
+.cta svg {
+  display: block;
+}
+#close {
+  font-family: "RK Grotesk", sans-serif;
+}
+main,
+main button {
+  cursor: var(--rk-pointer, auto);
+}
+main button {
+  cursor: var(--rk-pointer, pointer);
+}
+:host input,
+:host textarea {
+  cursor: text;
+}
+main:not(.arrived) .postal-bg .postmark {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .postal-bg svg {
+    transition: transform 1.6s cubic-bezier(0.13, 0.88, 0.19, 1);
+  }
+  main.arrived .strip {
+    animation: place 0.62s cubic-bezier(0.17, 0.82, 0.15, 1) 0.13s backwards;
+  }
+  main.arrived .strip:has(#project) {
+    animation-delay: 0.2s;
+  }
+  main.arrived .strip:has(#timing) {
+    animation-delay: 0.27s;
+  }
+  main.arrived .strip:has(#email) {
+    animation-delay: 0.34s;
+  }
+  main.arrived form .controls {
+    animation-delay: 0.34s;
+  }
+  @keyframes place {
+    from {
+      opacity: 0;
+      translate: 0 18px;
+      rotate: 6deg;
+    }
+  }
+  .strip:active,
+  .cta:active,
+  .opt:active {
+    scale: 0.96;
+  }
+  .meter .lit {
+    animation: tick 0.38s ease-out;
+  }
+  @keyframes tick {
+    50% {
+      transform: scaleY(2);
+    }
+  }
+  .complete .postmark {
+    animation: stamp 0.42s ease-out both;
+  }
+  @keyframes stamp {
+    from {
+      transform: scale(1.5) rotate(-25deg);
+      opacity: 0;
+    }
+    to {
+      transform: rotate(-8deg);
+      opacity: 1;
+    }
+  }
+  .complete .postal-bg {
+    opacity: 0.22;
+  }
+}
+.direct-mail {display:block;width:fit-content;font:clamp(12px,.94vw,18px)/1.6 "RK Mono",monospace;color:#bfbdba;margin-top:22px;text-decoration:underline;text-underline-offset:5px}
+.direct-mail:hover {color:white}
+@media(prefers-reduced-motion:no-preference){
+ dialog[open] #review:not([hidden]) {animation:unfold .44s ease-out;transform-origin:top}
+ @keyframes unfold {from{opacity:0;transform:perspective(650px) rotateX(-18deg) translateY(10px)}}
+}
+
+/* Match the gap from the final expertise rule to the contact heading. */
+:host main {
+  min-height:0;
+  padding-block:calc(var(--section-gap, 100px) - var(--xp-inset, 0px)) var(--section-gap, 100px);
+}
+:host form {margin-bottom:0}
+
+/* Small italic glyph clearance; preserve original intrinsic sizing. */
+.strip input, .strip .measure { padding-left: .08em; }
+.strip:hover, .strip:focus-within, .strip.filled { background: var(--white); }
+.strip:has(button):hover { transform: none; }
+.strip input:autofill { box-shadow: 0 0 0 3em var(--white) inset; }
+#review .controls { flex-wrap: wrap; }
+#direct[hidden], #website[hidden] { display: none !important; }
+#direct:disabled { opacity: .75; cursor: default; }
+#direct:disabled:hover { transform: none; }

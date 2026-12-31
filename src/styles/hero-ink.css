@@ -1,0 +1,60 @@
+.noir-copy .hero-title {pointer-events:auto; touch-action:pan-y pinch-zoom; width:fit-content; user-select:none}
+.hero-word {width:max-content}
+.glyph > span {position:relative;display:block;transform-origin:50% 83%;pointer-events:none}
+@media (prefers-reduced-motion:no-preference) {
+  .is-entering .hero-title .glyph {
+    animation:ink-arrive .82s cubic-bezier(.18,.84,.22,1) calc(.08s + var(--step)) backwards;
+  }
+  .glyph > span[style] {
+    -webkit-text-stroke:max(1px,.013em) currentColor;
+    -webkit-text-fill-color:transparent;
+  }
+  .glyph > span[style]::after {
+    content:attr(data-letter); position:absolute; inset:0;
+    -webkit-text-stroke:0; -webkit-text-fill-color:var(--ink);
+    opacity:var(--solid); filter:blur(var(--soft));
+  }
+  @keyframes ink-arrive {
+    0% {opacity:0;transform:translateY(.46em) skewY(7deg);filter:blur(5px)}
+    65% {opacity:1;filter:none}
+  }
+  .noir-status span::after {
+    content:""; display:block; border-radius:inherit; width:100%; height:100%;
+    box-shadow:0 0 0 1px #1f7a4d99; animation:beacon 3.8s ease-out infinite;
+  }
+  @keyframes beacon {0%,16%{opacity:0;scale:1} 22%{opacity:1} 58%,100%{opacity:0;scale:2.8}}
+  .noir-home.is-intro-scrolled .noir-status span::after {animation-play-state:paused}
+}
+.noir-home .scroll-indicator {
+  pointer-events:auto;cursor:pointer;color:#595953;font:400 clamp(11px,.88vw,15px) "RK Mono",monospace;
+  min-height:42px; padding:0 6px; bottom:1.5cqh; transition:opacity .32s, gap .35s, color .32s;
+}
+.noir-home .scroll-hidden {pointer-events:none}
+.noir-home .scroll-indicator:hover {gap:15px;color:var(--ink)}
+.noir-home .scroll-indicator svg {width:15px;height:15px}
+.noir-home .noir-contact {min-height:32px;align-items:center;padding:0}
+.noir-home .contact-arrow {padding:0}
+.noir-home .contact-label {padding-block:.48em}
+.noir-home .noir-logo {margin-left:0;padding:0}
+.noir-home .noir-menu {margin-right:-.7em}
+.noir-home .noir-status {color:inherit}
+@media (orientation:portrait) {
+  .noir-home .scroll-indicator {right:6cqw;bottom:1.4cqh; padding:0;left:auto;transform:none}
+  .noir-home .noir-menu {margin-right:-.32em}
+  .noir-home .noir-contact {font-size:clamp(14px,3.8cqw,19px)}
+}
+@media (orientation:portrait) and (min-height:741px) {
+  .noir-home .noir-copy {bottom:7cqh}
+}
+@media (orientation:landscape) and (max-height:490px){
+  .noir-home .scroll-indicator {bottom:.2cqh}
+}
+@media (orientation:portrait) {
+  .noir-home .scroll-indicator {bottom:7cqh;min-height:calc(1.5em + 1em);font-size:clamp(11px,3.2cqw,17px)}
+  .noir-home .hero-portrait {top:calc(var(--portrait-y) + 1.45cqh)}
+  .noir-home .noir-mark {top:calc(var(--portrait-y) + 1.45cqh)}
+  .noir-home .bio-frame .hero-portrait {top:60%}
+}
+@media (orientation:portrait) and (max-height:740px) {
+  .noir-home .scroll-indicator {bottom:3.5cqh}
+}

@@ -1,0 +1,41 @@
+/* The panel sits underneath the page. The moving edge reveals it.
+   CSS reverses from the current position even during a rapid toggle. */
+[data-menu] {
+  --push: calc(-100% - 2.3svh - 2px);
+  --slide: 320ms;
+  --curve: cubic-bezier(.22,.72,.2,1);
+}
+@media (min-width:48rem) {
+  [data-menu] { --push: min(-38%, -340px); }
+}
+[data-menu="open"] { --slide: 390ms; }
+[data-menu] > .noir-home {
+  transform: translate3d(0,0,0) rotate(0deg);
+  transition: transform var(--slide) var(--curve);
+}
+[data-menu="open"] > .noir-home {
+  transform: translate3d(var(--push),0,0) rotate(-2.5deg);
+}
+[data-menu] > .menu-panel {
+  transform: translate3d(8%,0,0);
+  transition: transform var(--slide) var(--curve);
+}
+[data-menu="open"] > .menu-panel { transform: translate3d(0,0,0); }
+[data-menu] .menu-panel :is(.nav-item, .menu-details > .menu-details) {
+  opacity: 0;
+  transform: translate3d(22px,0,0);
+  transition: opacity 130ms ease-out, transform 180ms ease-out, color 180ms;
+}
+[data-menu="open"] .menu-panel :is(.nav-item, .menu-details > .menu-details) {
+  opacity: 1;
+  transform: translate3d(0,0,0);
+  transition: opacity 190ms ease-out var(--enter,40ms),
+              transform 255ms var(--curve) var(--enter,40ms), color 180ms;
+}
+.menu-panel .nav-item:nth-child(2) { --enter: 75ms; }
+.menu-panel .nav-item:nth-child(3) { --enter: 110ms; }
+.menu-panel .menu-details > .menu-details { --enter: 125ms; }
+@media (prefers-reduced-motion: reduce) {
+  [data-menu] > .noir-home, [data-menu] > .menu-panel,
+  [data-menu] .menu-panel * { transition: none !important; }
+}

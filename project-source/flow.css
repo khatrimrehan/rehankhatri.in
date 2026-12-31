@@ -1,0 +1,20 @@
+main.flow{background:#101014;color:#f1f1f6;--accent:#6541df}
+.flow .brand svg{background:#996cff;padding:3px;border-radius:5px;width:28px;height:28px}
+.flow .group small{color:#c5c4cf;margin-right:12px}
+.flow h1{font-size:clamp(31px,3.3vw,65px)}
+.flow select{background:#1e1e25;max-width:80%}.flow section{background:#19191f;border:1px solid #32323b;margin:26px 0 34px;border-radius:15px;overflow:hidden}
+.flow .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.flow .metrics div{padding:1.6vw 2vw;min-width:0}
+.flow .metrics div+div{border-left:1px solid #33333b}.flow .metrics h2{font-size:clamp(29px,3.8vw,66px);margin:5px 0;overflow-wrap:anywhere}
+.flow .metrics small,.flow .metrics span{color:#cac8d6}.flow .metrics span{font-size:14px}
+.flow section svg{width:100%;height:clamp(153px,14vw,315px);background:linear-gradient(#9991 1px,transparent 1px),linear-gradient(90deg,#9991 1px,transparent 1px);background-size:22px 22px}
+.flow section p{padding:15px 2vw;font-size:15px}.flow strong{color:#c4b6ff}.flow h3{font-size:23px}
+.tableview{overflow:auto;margin-top:10px}
+.flow table{width:100%;text-align:right;font-variant-numeric:tabular-nums;border-collapse:collapse}
+.flow th{color:#aaa9b6;font-weight:400;font-size:.95em}
+.flow :is(th,td){border-bottom:1px solid #373740;padding:4px 1vw;white-space:nowrap}
+.flow :is(th,td):first-child{text-align:left;padding-left:0}
+.flow table button{border:0;padding:0}
+.flow .chosen{color:#c4acff;background:#b9a8ff12}
+.flow dialog p{margin:1em 0}.flow dialog code{font-size:14px}
+@media(max-width:700px){.flow .metrics div{padding:18px 8px}.flow .metrics h2{font-size:6.4vw;letter-spacing:-.07em}.flow .flow .metrics :is(small,span){font-size:10px}.flow header .group small{display:none}.flow section{margin-block:18px 28px}.flow :is(th,td){padding:4px 12px}.flow section p{padding:14px}}

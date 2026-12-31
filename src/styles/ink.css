@@ -1,0 +1,43 @@
+.cursor-blur,.ink-nib {
+  pointer-events:none; position:fixed; top:0; left:0; z-index:10001;
+}
+.cursor-blur {
+  --softness: 2.4px;
+  --diameter: 84px;
+  --strength: .85;
+  width:var(--diameter);
+  height:var(--diameter);
+  translate:-50% -50%;
+  border-radius:50%;
+  background:rgb(128 128 128 / .16);
+  -webkit-backdrop-filter:blur(var(--softness));
+  backdrop-filter:blur(var(--softness));
+  -webkit-mask-image:radial-gradient(closest-side,black 6%,#0009 42%,transparent 100%);
+  mask-image:radial-gradient(closest-side,black 6%,#0009 42%,transparent 100%);
+  opacity:0;
+  transition:opacity .24s ease-out;
+}
+.cursor-blur.is-moving {opacity:var(--strength);transition-duration:.08s}
+.cursor-blur.is-touch {--diameter:70px;--softness:1.9px}
+.cursor-blur[data-kind="action"] {--strength:.46;--diameter:58px}
+.cursor-blur[data-kind="art"] {--strength:.26}
+.ink-nib {mix-blend-mode:difference}
+.ink-nib {width:0;height:0;will-change:transform}
+.ink-nib::before,.ink-nib::after {
+  content:""; position:absolute; top:0; left:0; width:8px; height:8px;
+  border-radius:100%; translate:-50% -50%; background:#fff;
+  transition:scale .28s cubic-bezier(.17,.9,.34,1.4),opacity .18s;
+}
+.ink-nib::after {
+  width:34px; height:34px; background:none; border:1px solid #fffd; scale:.35; opacity:0;
+}
+.ink-nib[data-kind="action"]::after {scale:1;opacity:1}
+.ink-nib[data-kind="action"]::before {scale:.55}
+@media (any-pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .has-nib {--rk-pointer:none}
+  .has-nib #root :not(dialog,dialog *,input,textarea,select) {cursor:none!important}
+  [data-magnet] {transition:transform .34s cubic-bezier(.18,.82,.21,1),color .25s}
+}
+@media (prefers-reduced-motion:reduce) {
+  .ink-nib,.cursor-blur {display:none!important}
+}

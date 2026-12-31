@@ -1,0 +1,1491 @@
+.about-surface {background:#050507;}
+
+:where(.about-surface) #paper {
+  --g: "RK Grotesk",Arial,sans-serif;
+  --m: "RK Mono",monospace;
+  --b: "RK Bold",Arial,sans-serif;
+  --s: "RK Editorial",Georgia,serif;
+  --c: "RK Condensed",Impact,sans-serif;
+  --w: #f6f4ef;
+  --k: #141414;
+  --night: #08080a;
+  --pad: 5vw;
+  --line: color-mix(in srgb,currentColor 24%,transparent);
+  color: var(--k);
+  background: var(--w);
+  font: 400 clamp(16px,1.28vw,23px)/1.45 var(--g);
+  letter-spacing: -.022em;
+  padding-top: var(--nav-height);
+  isolation: isolate;
+  overflow: clip;
+}
+:where(.about-surface) #paper * {
+  box-sizing: border-box;
+  min-width: 0
+}
+:where(.about-surface) :where(#paper) :where(h1,h2,h3,p,figure,pre,ol,ul,dl,dd,blockquote) {
+  margin: 0
+}
+:where(.about-surface) :where(#paper) :where(h1,h2,h3) {
+  line-height: 1.02;
+  letter-spacing: -.062em;
+  font-weight: 400;
+  text-wrap: balance
+}
+:where(.about-surface) :where(#paper) :where(p) {
+  text-wrap: pretty;
+  max-width: 54ch
+}
+:where(.about-surface) :where(#paper) :where(p+p) {
+  margin-top: 1em
+}
+:where(.about-surface) :where(#paper) :where(button,summary,a,input[type=range]) {
+  cursor: pointer;
+  touch-action: manipulation
+}
+:where(.about-surface) :where(#paper) :where(button) {
+  text-align: inherit
+}
+:where(.about-surface) :where(#paper) :where(a) {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .28em
+}
+:where(.about-surface) :where(#paper) :where(a:hover,summary:hover) {
+  opacity: .67
+}
+:where(.about-surface) :where(#paper) :where(svg) {
+  display: block;
+  width: 100%;
+  height: auto
+}
+:where(.about-surface) :where(#paper) :where(input[type=range]) {
+  accent-color: currentColor;
+  width: 100%
+}
+:where(.about-surface) :where(#paper) :where(button,summary,a):focus-visible {
+  outline: 2px dashed currentColor;
+  outline-offset: 4px
+}
+:where(.about-surface) :where(#paper) :where(small,.mono) {
+  font: 400 clamp(11px,.89vw,16px)/1.45 var(--m);
+  letter-spacing: .035em;
+  text-transform: uppercase
+}
+:where(.about-surface) :where(#paper) :where(h2) {
+  font-size: clamp(38px,5.4vw,110px)
+}
+:where(.about-surface) :where(#paper) :where(h3) {
+  font-size: clamp(25px,2.65vw,54px);
+  letter-spacing: -.045em
+}
+:where(.about-surface) :where(#paper) :where(em,.serif) {
+  font: italic 1em/1 var(--s);
+  letter-spacing: -.06em
+}
+:where(.about-surface) #paper .dk {
+  background: var(--night);
+  color: var(--w)
+}
+:where(.about-surface) #paper .pale {
+  background: #e9e7e1;
+  color: var(--k)
+}
+:where(.about-surface) #paper .section {
+  padding: clamp(65px,9vw,200px) var(--pad)
+}
+:where(.about-surface) #paper .lead {
+  font-size: clamp(24px,2.9vw,60px);
+  line-height: 1.17;
+  letter-spacing: -.048em;
+  max-width: 36ch
+}
+:where(.about-surface) #paper .subtle {
+  opacity: .73
+}
+:where(.about-surface) #paper .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  flex-wrap: wrap
+}
+:where(.about-surface) #paper .a {
+  font: 400 clamp(16px,1.35vw,26px)/1.25 var(--g);
+  letter-spacing: -.025em;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8em;
+  padding: .56em 0;
+  border-bottom: 1px solid;
+  width: fit-content
+}
+:where(.about-surface) #paper .a b {
+  font: 400 1em/1 Arial;
+  transition: transform .38s cubic-bezier(.2,.8,.2,1)
+}
+:where(.about-surface) #paper .a:hover b {
+  transform: translate(3px,-3px)
+}
+:where(.about-surface) #paper .actions {
+  display: flex;
+  gap: 1.1em 2em;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 1.8em
+}
+:where(.about-surface) #paper .stripe {
+  height: 1px;
+  background: currentColor;
+  opacity: .3
+}
+:where(.about-surface) #paper .grid2 {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 5vw
+}
+:where(.about-surface) #paper .rail {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 4vw
+}
+:where(.about-surface) #paper .huge {
+  font: 700 10.5vw/.9 var(--b);
+  letter-spacing: -.066em
+}
+:where(.about-surface) #paper .ruby {
+  font: 400 clamp(50px,9vw,190px)/.99 var(--s);
+  letter-spacing: -.085em
+}
+:where(.about-surface) #paper .command {
+  border: 1px solid currentColor;
+  padding: .7em 1em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7em;
+  font: 400 clamp(12px,1vw,18px)/1.4 var(--m);
+  transition: background .2s,color .2s
+}
+:where(.about-surface) #paper .command:is(:hover,[aria-pressed=true]) {
+  background: var(--k);
+  color: var(--w)
+}
+:where(.about-surface) #paper .dk .command:is(:hover,[aria-pressed=true]) {
+  background: var(--w);
+  color: var(--k)
+}
+:where(.about-surface) #paper .tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25em 1.25em
+}
+:where(.about-surface) #paper .tabs button {
+  opacity: .66;
+  padding: .5em 0;
+  border-bottom: 1px solid transparent
+}
+:where(.about-surface) #paper .tabs button:is(:hover,[aria-pressed=true]) {
+  opacity: 1;
+  border-color: currentColor
+}
+:where(.about-surface) #paper .fold {
+  border-top: 1px solid var(--line)
+}
+:where(.about-surface) #paper .fold summary {
+  list-style: none;
+  padding: .72em 0;
+  display: flex;
+  justify-content: space-between;
+  gap: .7em;
+  align-items: center;
+  font: 400 clamp(25px,3.2vw,70px)/1.17 var(--g);
+  letter-spacing: -.048em
+}
+:where(.about-surface) #paper summary::-webkit-details-marker {
+  display: none
+}
+:where(.about-surface) #paper .fold summary:after {
+  content: '+';
+  font: 400 .8em var(--m)
+}
+:where(.about-surface) #paper .fold[open] summary:after {
+  content: '−'
+}
+:where(.about-surface) #paper .fold p {
+  padding: 0 0 2em
+}
+:where(.about-surface) #paper [hidden] {
+  display: none!important
+}
+:where(.about-surface) #paper .screen {
+  min-height: calc(100svh - var(--nav-height))
+}
+:where(.about-surface) #paper .clip {
+  overflow: clip
+}
+:where(.about-surface) #paper .sticky {
+  position: sticky;
+  top: 0
+}
+:where(.about-surface) #paper .footnote {
+  font: 400 clamp(12px,1vw,18px)/1.5 var(--m);
+  letter-spacing: 0
+}
+:where(.about-surface) #paper .arrowlink {
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  text-decoration: none;
+  line-height: 1.12;
+  letter-spacing: -.065em
+}
+:where(.about-surface) #paper .arrowlink:after {
+  content: '↗';
+  font: 400 .8em Arial;
+  transition: transform .3s
+}
+:where(.about-surface) #paper .arrowlink:hover:after {
+  transform: translate(.1em,-.1em)
+}
+:where(.about-surface) #paper .rule {
+  border-top: 1px solid var(--line);
+  padding-top: 1em
+}
+:where(.about-surface) #paper p,:where(.about-surface) #paper a,:where(.about-surface) #paper button,:where(.about-surface) #paper h1,:where(.about-surface) #paper h2,:where(.about-surface) #paper h3 {
+  overflow-wrap: anywhere
+}
+:where(.about-surface) #paper .ml {
+  margin-left: auto
+}
+:where(.about-surface) #paper .mark {
+  display: inline-block;
+  background: currentColor;
+  width: .55em;
+  height: .55em;
+  margin-right: .55em;
+  vertical-align: .05em
+}
+:where(.about-surface) #paper .biglink {
+  font-size: clamp(32px,6vw,120px)
+}
+:where(.about-surface) #paper .wheeltype {
+  font: 400 13vw/.91 var(--c);
+  letter-spacing: -.02em
+}
+:where(.about-surface) #paper .gap {
+  margin-top: clamp(35px,5vw,105px)
+}
+:where(.about-surface) #paper .inked {
+  border-bottom: 1px solid currentColor
+}
+:where(.about-surface) #paper .ctl {
+  padding: 10px 0;
+  font: 400 clamp(12px,1vw,18px)/1.4 var(--m);
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-underline-offset: 5px
+}
+:where(.about-surface) #paper .shirt {
+  font: 400 clamp(17px,1.5vw,30px)/1.45 var(--g);
+  letter-spacing: -.025em
+}
+:where(.about-surface) #paper .warm {
+  background: #d7d4cc;
+  color: var(--k)
+}
+:where(.about-surface) #paper .cn {
+  text-align: center
+}
+:where(.about-surface) #paper .cn p {
+  margin-inline: auto
+}
+:where(.about-surface) #paper .fill {
+  width: 100%
+}
+:where(.about-surface) #paper .thumb {
+  aspect-ratio: 1
+}
+:where(.about-surface) #paper .reveal {
+  clip-path: inset(0 0 100%);
+  transform: translateY(14px);
+  transition: clip-path .82s cubic-bezier(.21,.74,.23,1),transform .82s cubic-bezier(.21,.74,.23,1)
+}
+:where(.about-surface) #paper .reveal.in {
+  clip-path: inset(0);
+  transform: none
+}
+@media(max-width:720px){
+:where(.about-surface) #paper {
+  --pad: 6vw;
+  font-size: 16px
+}
+:where(.about-surface) #paper .grid2,:where(.about-surface) #paper .rail {
+  grid-template-columns: 1fr;
+  gap: 32px
+}
+:where(.about-surface) #paper .huge {
+  font-size: 15vw
+}
+:where(.about-surface) #paper .ruby {
+  font-size: 14vw
+}
+:where(.about-surface) #paper .wheeltype {
+  font-size: 18vw
+}
+:where(.about-surface) #paper .row {
+  gap: .65em 1em
+}
+:where(.about-surface) #paper .section {
+  padding-block: 64px
+}
+}
+@media(prefers-reduced-motion:reduce){
+:where(.about-surface) *,:where(.about-surface) *::before,:where(.about-surface) *::after {
+  animation: none!important;
+  transition: none!important;
+  scroll-behavior: auto!important
+}
+:where(.about-surface) #paper .reveal {
+  clip-path: none;
+  transform: none
+}}
+:where(.about-surface) .desk47 {
+  padding: 5vw 8vw;
+  background: #e5e3dd
+}
+:where(.about-surface) .desk47 h1 {
+  font: 400 8vw/1 var(--s);
+  letter-spacing: -.07em
+}
+:where(.about-surface) .table47 {
+  padding: 6vw 0 8vw;
+  position: relative
+}
+:where(.about-surface) .keys47 {
+  width: 54vw;
+  padding: 1.2vw;
+  display: grid;
+  gap: .62vw;
+  margin-left: 8%;
+  box-shadow: 0 .44vw #9c9a91,0 1.3vw 1.5vw #1112;
+  transform: rotate(-5deg);
+  border-radius: 1vw;
+  background: #cbc9c0
+}
+:where(.about-surface) .keys47 div {
+  display: flex;
+  gap: .45vw;
+  justify-content: center
+}
+:where(.about-surface) .keys47 button,:where(.about-surface) .keys47 span {
+  width: 4.7vw;
+  height: 4.6vw;
+  background: #faf9f6;
+  box-shadow: 0 .29vw #b3b1a9;
+  display: grid;
+  place-content: center;
+  font: 400 1.55vw var(--m);
+  border-radius: .48vw
+}
+:where(.about-surface) .keys47 div:last-child span:nth-child(2) {
+  width: 25vw
+}
+:where(.about-surface) .keys47 button {
+  background: #212120;
+  color: white;
+  transition: transform .2s
+}
+:where(.about-surface) .keys47 button[aria-pressed=true] {
+  transform: translateY(.25vw);
+  box-shadow: none;
+  outline: 1px solid white;
+  outline-offset: -.42vw
+}
+:where(.about-surface) .cup47 {
+  position: absolute;
+  right: 2%;
+  top: 26%;
+  border-radius: 50%;
+  width: 13vw;
+  aspect-ratio: 1;
+  background: #252320;
+  box-shadow: inset 0 0 0 .85vw #fafaf9,0 1vw 1vw #0002
+}
+:where(.about-surface) .cup47:before {
+  content: '';
+  position: absolute;
+  right: -22%;
+  width: 26%;
+  height: 15%;
+  top: 43%;
+  background: #fafaf9
+}
+:where(.about-surface) .desk47 p[aria-live] {
+  width: 56%;
+  min-height: 3em;
+  font-size: 1.34em
+}
+:where(.about-surface) .bk47 {
+  display: flex;
+  gap: 9vw
+}
+:where(.about-surface) .bk47 h2 {
+  margin: .4em 0!important
+}
+@media(max-width:720px){
+:where(.about-surface) .desk47 {
+  padding: 14vw 6vw
+}
+:where(.about-surface) .desk47 h1 {
+  font-size: 15vw
+}
+:where(.about-surface) .table47 {
+  padding: 31vw 0 14vw
+}
+:where(.about-surface) .cup47 {
+  top: 8%;
+  width: 17vw;
+  right: 9%
+}
+:where(.about-surface) .keys47 {
+  margin: 0;
+  width: 88vw;
+  padding: 2vw;
+  gap: 1vw
+}
+:where(.about-surface) .keys47 span,:where(.about-surface) .keys47 button {
+  width: 7.7vw;
+  height: 9vw;
+  font-size: 3.6vw
+}
+:where(.about-surface) .keys47 div {
+  gap: .7vw
+}
+:where(.about-surface) .keys47 div:last-child span:nth-child(2) {
+  width: 40vw
+}
+:where(.about-surface) .desk47 p[aria-live] {
+  width: 100%;
+  min-height: 5em
+}
+:where(.about-surface) .bk47 {
+  display: grid
+}}
+:where(.about-surface) .parts14 {
+  grid-area: 1/2/3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  aspect-ratio: 1
+}
+:where(.about-surface) .parts14 i,:where(.about-surface) .grammar14 i {
+  display: block;
+  background: currentColor;
+  aspect-ratio: 1;
+  transition: transform .8s cubic-bezier(.2,.82,.25,1)
+}
+:where(.about-surface) .parts14 i:first-child,:where(.about-surface) .grammar14 article:first-child i {
+  border-radius: 50%
+}
+:where(.about-surface) .parts14 i:nth-child(2) {
+  border-radius: 0 100% 0 0
+}
+:where(.about-surface) .parts14 i:nth-child(3),:where(.about-surface) .grammar14 article:last-child i {
+  clip-path: polygon(0 100%,100% 0,100% 100%)
+}
+:where(.about-surface) .parts14 i:nth-child(4) {
+  background: repeating-linear-gradient(45deg,transparent 0 5%,currentColor 5% 9%)
+}
+:where(.about-surface) .prints38 {
+  padding: 5vw
+}
+:where(.about-surface) .prints38 h1 {
+  font-size: 8vw;
+  margin-bottom: .5em!important
+}
+:where(.about-surface) .posters38 {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 3vw;
+  margin-block: 3vw
+}
+:where(.about-surface) .posters38 figure>div {
+  padding: 2vw;
+  border: 1px solid;
+  transition: transform .45s
+}
+:where(.about-surface) .posters38 figure:nth-child(2)>div {
+  background: #111;
+  color: var(--w)
+}
+:where(.about-surface) .posters38 figure:nth-child(3)>div {
+  background: #cac8bf;
+  border-color: transparent
+}
+:where(.about-surface) #paper {
+  --pad: 7vw;
+  --bar: 0px;
+  --curve: cubic-bezier(.18,.75,.18,1)
+}
+:where(.about-surface) #paper section,:where(.about-surface) #stack {
+  scroll-margin-top: var(--bar)
+}
+:where(.about-surface) #paper h2 {
+  font-size: 7.3vw;
+  line-height: .99;
+  letter-spacing: -.075em;
+  margin: .28em 0 .4em
+}
+:where(.about-surface) #paper p {
+  line-height: 1.48;
+  font-size: clamp(16px,1.42vw,25px);
+  max-width: 37ch
+}
+:where(.about-surface) .opening {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  padding: 4vw var(--pad);
+  align-items: center;
+  min-height: calc(100svh - var(--nav-height) - var(--bar));
+  background-image: linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);
+  background-size: 32px 32px
+}
+:where(.about-surface) .opening h1 {
+  font-size: 11.1vw;
+  letter-spacing: -.083em;
+  line-height: 1.04;
+  margin: 2.6vw 0 3vw -.05em
+}
+:where(.about-surface) .opening h1 span {
+  display: block;
+  overflow: clip;
+  padding-bottom: .19em;
+  margin-bottom: -.19em
+}
+:where(.about-surface) .opening h1 em {
+  font-size: 1.04em;
+  letter-spacing: -.08em
+}
+:where(.about-surface) .opening h1 i,:where(.about-surface) .kin i {
+  display: inline-block;
+  font-style: inherit;
+  white-space: pre
+}
+:where(.about-surface) .opening p {
+  color: #c8c7c2
+}
+:where(.about-surface) .opening .a {
+  margin-top: 1.5em
+}
+:where(.about-surface) .drawing {
+  justify-self: end;
+  width: min(100%,68svh);
+  perspective: 1200px
+}
+:where(.about-surface) .drawing svg {
+  overflow: visible;
+  transform: rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));
+  transition: transform .55s var(--curve)
+}
+:where(.about-surface) .plane {
+  transform: translateY(calc((1.5 - var(--i))*var(--lift,84px)));
+  transition: transform .17s
+}
+:where(.about-surface) #paper label {
+  display: flex;
+  align-items: center;
+  gap: 1.5em;
+  white-space: nowrap
+}
+:where(.about-surface) #paper input {
+  height: 30px;
+  cursor: ew-resize
+}
+:where(.about-surface) #paper output {
+  min-width: 4ch;
+  text-align: right
+}
+:where(.about-surface) .drawing label {
+  width: 79%;
+  margin: auto
+}
+:where(.about-surface) .profile,:where(.about-surface) .walk,:where(.about-surface) .inside {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 7vw
+}
+:where(.about-surface) .profile {
+  padding: 10vw var(--pad) 5vw;
+  grid-template-columns: 1fr 1.08fr
+}
+:where(.about-surface) .collage {
+  position: relative;
+  aspect-ratio: .91;
+  background: #dedcd5;
+  perspective: 1200px
+}
+:where(.about-surface) .slip,:where(.about-surface) .seal,:where(.about-surface) .tag,:where(.about-surface) .card24 {
+  position: absolute;
+  box-shadow: 0 8px 15px #0002;
+  background: #faf9f5
+}
+:where(.about-surface) .slip {
+  width: 52%;
+  left: 6%;
+  top: 9%;
+  transform: rotate(-11deg);
+  padding: 4%;
+  display: grid;
+  gap: 9px
+}
+:where(.about-surface) .seal {
+  width: 32%;
+  top: 7%;
+  right: 7%;
+  padding: 1.5%;
+  transform: rotate(10deg)
+}
+:where(.about-surface) .tag {
+  right: 8%;
+  bottom: 10%;
+  font-size: 2vw;
+  line-height: 1.02;
+  padding: 4%;
+  transform: rotate(6deg)
+}
+:where(.about-surface) .card24 {
+  top: 25%;
+  left: 11%;
+  width: 78%;
+  aspect-ratio: 1.56;
+  transform: rotate(-5deg);
+  background: none;
+  transform-style: preserve-3d;
+  transition: transform .82s var(--curve);
+  color: #fff
+}
+:where(.about-surface) .card24[aria-pressed=true] {
+  transform: rotate(1deg) rotateY(180deg);
+  z-index: 1
+}
+:where(.about-surface) .card24>span {
+  position: absolute;
+  inset: 0;
+  background: #141415;
+  backface-visibility: hidden;
+  padding: 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: clamp(13px,1.22vw,26px);
+  line-height: 1.25;
+  text-align: left;
+  border-radius: 7px
+}
+:where(.about-surface) .card24 strong {
+  font: 700 6vw/.9 var(--b);
+  letter-spacing: -.08em
+}
+:where(.about-surface) .card24 svg {
+  width: 35%;
+  position: absolute;
+  right: 7%;
+  bottom: 10%
+}
+:where(.about-surface) .card24 .back24 {
+  transform: rotateY(180deg);
+  background: #f6f4ef;
+  color: black
+}
+:where(.about-surface) .collage small {
+  font-size: clamp(9px,.79vw,15px)
+}
+:where(.about-surface) .turn {
+  position: absolute;
+  bottom: 3%;
+  left: 8%
+}
+:where(.about-surface) #paper .answers h2 {
+  font-size: 5.6vw;
+  margin-bottom: .8em
+}
+:where(.about-surface) .answers details {
+  border-top: 1px solid #aaa
+}
+:where(.about-surface) .answers summary {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  font-size: clamp(18px,1.82vw,36px);
+  padding: 1em 0;
+  line-height: 1.15;
+  letter-spacing: -.04em
+}
+:where(.about-surface) .answers summary:after {
+  content: '+';
+  margin-left: auto;
+  transition: transform .36s cubic-bezier(.22, 1, .36, 1);
+}
+:where(.about-surface) .answers details[open] summary:after {
+  transform: rotate(45deg)
+}
+:where(.about-surface) .answers .fold-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+:where(.about-surface) .answers details[open] .fold-content {
+  grid-template-rows: 1fr;
+}
+:where(.about-surface) .answers .fold-content > div {
+  min-height: 0;
+  overflow: hidden;
+}
+:where(.about-surface) .answers details p {
+  font-size: clamp(15px,1.21vw,24px);
+  max-width: 45ch;
+  padding-bottom: 1.65em;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .24s ease, transform .36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+:where(.about-surface) .answers details[open] p {
+  opacity: 1;
+  transform: none;
+  transition: opacity .32s .06s ease, transform .36s cubic-bezier(0.22, 1, 0.36, 1) .06s;
+}
+:where(.about-surface) .walk {
+  padding: 4vw var(--pad) 7vw
+}
+:where(.about-surface) .walk svg {
+  width: 85%;
+  margin: auto
+}
+:where(.about-surface) .layer {
+  background: #d7d5cf;
+  position: sticky;
+  top: calc(var(--bar) + var(--n)*var(--strip));
+  padding: 0 var(--pad);
+  box-shadow: 0 -1px currentColor
+}
+:where(.about-surface) #stack {
+  --strip: clamp(40px,6svh,74px)
+}
+:where(.about-surface) .layer header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--strip);
+  border-bottom: 1px solid color-mix(in srgb,currentColor 23%,transparent)
+}
+:where(.about-surface) .inside {
+  min-height: calc(100svh - var(--bar) - var(--strip)*4);
+  padding: 5vw 0 7vw
+}
+:where(.about-surface) .layer .ctl,:where(.about-surface) .layer label {
+  margin-top: 2em
+}
+:where(.about-surface) .gridlayer {
+  background-color: #eeece6;
+  background-image: linear-gradient(#0001 1px,transparent 1px),linear-gradient(90deg,#0001 1px,transparent 1px);
+  background-size: 4vw 4vw
+}
+:where(.about-surface) .spec {
+  display: grid;
+  grid-template-columns: var(--split,56%) 1fr;
+  border: 1px solid;
+  min-height: 22vw
+}
+:where(.about-surface) .spec>div {
+  padding: 1vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between
+}
+:where(.about-surface) .spec>div:first-child {
+  background: #131313;
+  color: var(--w);
+  font: 700 10vw/.9 var(--b);
+  letter-spacing: -.05em
+}
+:where(.about-surface) .spec span {
+  align-self: flex-end
+}
+:where(.about-surface) .spec i {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  background: repeating-linear-gradient(-45deg,currentColor 0 3px,transparent 3px 6px)
+}
+:where(.about-surface) .parts14 {
+  grid-area: auto;
+  width: min(31vw,49svh);
+  justify-self: center
+}
+:where(.about-surface) .lists {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1vw;
+  margin-top: 1em
+}
+:where(.about-surface) .lists>div {
+  background: var(--w);
+  padding: 2vw
+}
+:where(.about-surface) .lists>div+div {
+  background: #131313;
+  color: white
+}
+:where(.about-surface) .lists button {
+  width: 100%;
+  display: flex;
+  gap: .6em;
+  align-items: center;
+  padding: 1em 0;
+  border-top: 1px solid #888;
+  font-size: clamp(14px,1.4vw,30px)
+}
+:where(.about-surface) .lists small {
+  display: block;
+  margin-bottom: 2em
+}
+:where(.about-surface) .lists button:before {
+  content: '';
+  width: 1em;
+  height: 1em;
+  border: 1px solid;
+  border-radius: 50%
+}
+:where(.about-surface) .lists button[aria-pressed=true] {
+  text-decoration: line-through
+}
+:where(.about-surface) .lists button[aria-pressed=true]:before {
+  background: currentColor
+}
+:where(.about-surface) .kin {
+  display: grid;
+  justify-items: start
+}
+:where(.about-surface) .kin strong {
+  overflow: clip;
+  font: 400 11.7vw/.93 var(--c);
+  letter-spacing: -.015em;
+  padding-top: .02em
+}
+:where(.about-surface) .kin small {
+  margin-top: 2em
+}
+:where(.about-surface) #studio {
+  padding: 9vw var(--pad)
+}
+:where(.about-surface) .board {
+  background: radial-gradient(#1113 1px,transparent 1px) 0 0/15px 15px,#e6e4de;
+  position: relative;
+  margin: 3vw 0 1.5vw;
+  overflow: clip
+}
+:where(.about-surface) #paper .posters38 {
+  padding: 5vw;
+  gap: 4vw;
+  margin: 0
+}
+:where(.about-surface) .posters38 figure {
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: transform .5s var(--curve);
+  transform: translate(var(--px,0px),var(--py,0px)) rotate(var(--rot));
+  box-shadow: 2px 8px 14px #0001;
+  outline-offset: 5px
+}
+:where(.about-surface) .posters38 figure.drag {
+  transition: none;
+  cursor: grabbing
+}
+:where(.about-surface) .posters38 figure:focus-visible {
+  outline: 2px solid
+}
+:where(.about-surface) .posters38 figure>div {
+  background: var(--w);
+  border: none;
+  height: 100%
+}
+:where(.about-surface) .posters38 figcaption {
+  display: none
+}
+:where(.about-surface) .posters38 svg {
+  margin: 1.8vw 0
+}
+:where(.about-surface) .posters38 h3 {
+  font: 700 5.1vw/1 var(--b);
+  letter-spacing: -.07em
+}
+:where(.about-surface) .notes div {
+  flex: 1;
+  max-width: 55ch;
+  min-height: 5em
+}
+:where(.about-surface) .notes small {
+  display: block;
+  margin-bottom: 7px
+}
+:where(.about-surface) .desk47 {
+  padding: 7vw var(--pad)
+}
+:where(.about-surface) .desk47 .keys47 button:hover {
+  transform: translateY(3px)
+}
+:where(.about-surface) #contact {
+  padding: 9vw var(--pad)
+}
+:where(.about-surface) #contact h2 {
+  font-size: 11vw;
+  line-height: .93
+}
+@media(max-height:620px),(prefers-reduced-motion:reduce){
+:where(.about-surface) .layer {
+  position: relative;
+  top: 0
+}
+:where(.about-surface) .inside {
+  min-height: 0;
+  padding-block: 8vw
+}}
+@media(max-width:760px){
+:where(.about-surface) #paper {
+  --pad: 6vw;
+  --bar: 0px
+}
+:where(.about-surface) .opening,:where(.about-surface) .profile,:where(.about-surface) .inside,:where(.about-surface) .walk {
+  grid-template-columns: 1fr;
+  gap: 9vw
+}
+:where(.about-surface) .opening {
+  padding-block: 12vw 7vw;
+  gap: 4vw
+}
+:where(.about-surface) .opening h1 {
+  font-size: 18vw;
+  margin: 6vw 0 8vw
+}
+:where(.about-surface) .opening .a {
+  margin-top: 1em
+}
+:where(.about-surface) .drawing {
+  width: min(84vw,45svh);
+  justify-self: center
+}
+:where(.about-surface) .drawing label {
+  width: 100%
+}
+:where(.about-surface) .profile {
+  padding-block: 15vw;
+  gap: 13vw
+}
+:where(.about-surface) .collage {
+  width: min(100%,430px);
+  justify-self: center
+}
+:where(.about-surface) .card24 strong {
+  font-size: min(14vw,76px)
+}
+:where(.about-surface) .tag {
+  font-size: 5vw
+}
+:where(.about-surface) .slip {
+  gap: 4px
+}
+:where(.about-surface) .card24>span {
+  font-size: clamp(12px,3.3vw,17px)
+}
+:where(.about-surface) .card24 .back24 {
+  padding: 5%
+}
+:where(.about-surface) .collage small {
+  font-size: clamp(8px,2.45vw,12px)
+}
+:where(.about-surface) #paper h2,:where(.about-surface) #paper .answers h2 {
+  font-size: 12vw
+}
+:where(.about-surface) .walk {
+  padding-block: 0 16vw
+}
+:where(.about-surface) .walk svg {
+  width: 58vw
+}
+:where(.about-surface) .inside {
+  padding-block: 7vw 11vw;
+  min-height: 0;
+  gap: 7vw
+}
+:where(.about-surface) #stack {
+  --strip: 38px
+}
+:where(.about-surface) .layer header small {
+  font-size: 10px
+}
+:where(.about-surface) .layer h2 br {
+  display: none
+}
+:where(.about-surface) .layer h2 em {
+  margin-left: .15em
+}
+:where(.about-surface) .inside p {
+  font-size: 15px!important
+}
+:where(.about-surface) .layer label,:where(.about-surface) .layer .ctl {
+  margin-top: .9em
+}
+:where(.about-surface) .spec {
+  height: 36vw
+}
+:where(.about-surface) .spec>div {
+  padding: 3vw
+}
+:where(.about-surface) .spec>div:first-child {
+  font-size: 16vw
+}
+:where(.about-surface) .spec i {
+  max-width: 19vw;
+  align-self: flex-end
+}
+:where(.about-surface) .parts14 {
+  width: min(53vw,29svh)
+}
+:where(.about-surface) .lists>div {
+  padding: 4vw
+}
+:where(.about-surface) .lists button {
+  padding: .8em 0
+}
+:where(.about-surface) .kin strong {
+  font-size: 23vw
+}
+:where(.about-surface) .kin small {
+  margin-top: 1em
+}
+:where(.about-surface) #studio {
+  padding-block: 15vw
+}
+:where(.about-surface) .board {
+  margin-block: 8vw 5vw
+}
+:where(.about-surface) #paper .posters38 {
+  padding: 7vw 5vw 9vw;
+  gap: 4vw;
+  grid-template-columns: 1fr 1fr
+}
+:where(.about-surface) .posters38 figure>div {
+  padding: 3vw
+}
+:where(.about-surface) .posters38 figure:last-child {
+  grid-column: 1/-1;
+  width: 48%;
+  margin: -8vw auto 0
+}
+:where(.about-surface) .posters38 h3 {
+  font-size: 8vw
+}
+:where(.about-surface) .posters38 small {
+  font-size: 9px
+}
+:where(.about-surface) .notes {
+  align-items: start!important
+}
+:where(.about-surface) .notes div {
+  font-size: 14px
+}
+:where(.about-surface) .desk47 {
+  padding-block: 13vw
+}
+:where(.about-surface) .desk47 p[aria-live] {
+  min-height: 5em;
+  font-size: 1.1em
+}
+:where(.about-surface) #contact {
+  padding-block: 18vw
+}
+:where(.about-surface) #contact h2 {
+  font-size: 17vw
+}
+}
+@media(min-width:761px){
+:where(.about-surface) .opening {
+  padding-block: clamp(26px,4.1svh,90px)
+}
+:where(.about-surface) .drawing {
+  width: min(100%,calc(80svh - 139px))
+}
+:where(.about-surface) .opening h1 {
+  font-size: min(11.1vw,17.5svh);
+  margin-block: 3.4svh 4.2svh
+}
+:where(.about-surface) .inside {
+  padding-block: clamp(28px,5svh,6vw)
+}
+}
+@media(max-width:760px){
+:where(.about-surface) .gridlayer h2 br {
+  display: inline
+}
+:where(.about-surface) .gridlayer h2 {
+  line-height: .92!important
+}
+:where(.about-surface) .layer h2 em {
+  margin-left: 0
+}
+:where(.about-surface) .layer:nth-child(2) em {
+  margin-left: .18em
+}
+:where(.about-surface) #paper .opening h1 {
+  font-size: clamp(65px,18vw,115px)
+}
+:where(.about-surface) .posters38 figure:last-child {
+  margin-top: 0
+}
+}
+:where(.about-surface) #studio {
+  position: relative;
+  background: var(--w);
+  z-index: 2
+}
+:where(.about-surface) #paper .layer {
+  overflow: clip
+}
+:where(.about-surface) #stack {
+  position: relative
+}
+:where(.about-surface) .posters38 figure[aria-pressed=true] {
+  box-shadow: 2px 10px 18px #0003
+}
+@media(prefers-reduced-motion:reduce){
+:where(.about-surface) .drawing svg {
+  transform: none
+}
+:where(.about-surface) .walk path {
+  stroke-dasharray: none!important
+}}
+/* Only the paper edges change tone. All colour stops are fixed to their sections. */
+:where(.about-surface) #paper {
+  background: #f6f4ef;
+  color: #141414
+}
+:where(.about-surface) #paper {
+  --edge: clamp(52px,7vw,114px)
+}
+:where(.about-surface) #paper .opening {
+  background: none;
+  position: relative;
+  isolation: isolate
+}
+:where(.about-surface) .opening:before,:where(.about-surface) .gridlayer:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image: linear-gradient(#14141409 1px,transparent 1px),linear-gradient(90deg,#14141409 1px,transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(transparent,#000 16%,#000 75%,transparent)
+}
+:where(.about-surface) #paper .opening p {
+  color: #4a4945
+}
+:where(.about-surface) .opening .plane>path {
+  fill: #f6f4ef
+}
+:where(.about-surface) #paper .opening {
+  background-image: linear-gradient(transparent calc(100% - var(--edge)),#eeece6)
+}
+:where(.about-surface) .profile {
+  background: linear-gradient(#eeece6,transparent var(--edge))
+}
+:where(.about-surface) .walk {
+  background: linear-gradient(transparent calc(100% - var(--edge)),#efede7)
+}
+:where(.about-surface) #paper .layer {
+  isolation: isolate;
+  box-shadow: none;
+  color: #141414;
+  background: linear-gradient(var(--start),var(--middle) var(--edge),var(--middle) calc(100% - var(--edge)),var(--end))
+}
+:where(.about-surface) .layer header {
+  border: 0
+}
+:where(.about-surface) .gridlayer {
+  --start: #efede7;
+  --middle: #eceae4;
+  --end: #e5e3dc
+}
+:where(.about-surface) .layer:nth-child(2) {
+  --start: #e5e3dc;
+  --middle: #dedcd4;
+  --end: #e3e1da
+}
+:where(.about-surface) .layer.data {
+  --start: #e3e1da;
+  --middle: #eae8e2;
+  --end: #e7e5df
+}
+:where(.about-surface) .timing {
+  --start: #e7e5df;
+  --middle: #e3e1db;
+  --end: #efede8
+}
+:where(.about-surface) #paper #studio {
+  background: linear-gradient(#efede8,var(--w) var(--edge),var(--w) calc(100% - var(--edge)),#eeece6)
+}
+:where(.about-surface) #paper #desk {
+  background: linear-gradient(#eeece6,#e5e3dd var(--edge),#e5e3dd calc(100% - var(--edge)),#eeece6)
+}
+:where(.about-surface) #contact {
+  background: linear-gradient(#eeece6,var(--w) var(--edge));
+  border: 0
+}
+:where(.about-surface) #paper #contact {
+  background-color: var(--w)
+}
+:where(.about-surface) #paper .layer {
+  --start: #eae8e2;
+  --end: #eae8e2
+}
+:where(.about-surface) #paper .walk {
+  background-image: linear-gradient(transparent calc(100% - var(--edge)),#eae8e2)
+}
+:where(.about-surface) #paper #studio {
+  background-image: linear-gradient(#eae8e2,var(--w) var(--edge),var(--w) calc(100% - var(--edge)),#eeece6)
+}
+
+/* Stable light and dark fields. Only the narrow joins move. */
+:where(.about-surface) #paper {
+  --ink-black: #0a0a0b;
+  --fade-h: clamp(42px,5.4vw,96px)
+}
+:where(.about-surface) #paper .opening {
+  background: var(--w);
+  padding-bottom: max(6vw,var(--fade-h))
+}
+:where(.about-surface) #paper #profile,:where(.about-surface) #paper #stack .layer:nth-child(even),:where(.about-surface) #paper #desk {
+  background: var(--ink-black);
+  color: var(--w)
+}
+:where(.about-surface) #paper #profile,:where(.about-surface) #paper #desk,:where(.about-surface) #paper #contact,:where(.about-surface) #paper .walk {
+  position: relative;
+  isolation: isolate
+}
+:where(.about-surface) #paper #profile {
+  padding-bottom: max(11vw,100px)
+}
+:where(.about-surface) #paper #profile .collage,:where(.about-surface) #paper .table47 {
+  color: var(--k)
+}
+:where(.about-surface) #paper #profile .answers details {
+  border-color: #ffffff32
+}
+:where(.about-surface) #paper .walk {
+  background: linear-gradient(var(--w) 84%,#eeece7);
+  padding-top: clamp(45px,6vw,110px)
+}
+:where(.about-surface) #paper #stack {
+  --strip: clamp(36px,6svh,74px)
+}
+:where(.about-surface) #paper #stack .layer {
+  overflow: visible;
+  top: calc(var(--n)*var(--strip));
+  box-shadow: none
+}
+:where(.about-surface) #paper .inside {
+  min-height: min(94svh,78vw);
+  padding-block: clamp(60px,9.5vw,180px)
+}
+:where(.about-surface) #paper #stack .gridlayer {
+  background: #eeece7
+}
+:where(.about-surface) #paper #stack .data {
+  background: #e6e4dc
+}
+:where(.about-surface) #paper .inside .tools-note {
+  font: 400 clamp(12px,1.08vw,18px)/1.5 var(--m);
+  letter-spacing: -.02em;
+  margin-top: 1.45em;
+  opacity: .73
+}
+:where(.about-surface) #paper .layer button,:where(.about-surface) #paper .layer input {
+  color: inherit
+}
+:where(.about-surface) #paper #studio {
+  background: var(--w);
+  padding-bottom: max(10vw,100px)
+}
+:where(.about-surface) #paper .keynote {
+  color: var(--w)
+}
+:where(.about-surface) #paper #desk {
+  padding-bottom: max(11vw,110px)
+}
+:where(.about-surface) #paper #desk .keys47 button {
+  color: white;
+  box-shadow: 0 .25vw #676767
+}
+:where(.about-surface) #paper .cup47 {
+  box-shadow: inset 0 0 0 .85vw #f1eee5,0 1vw 1.7vw #0006
+}
+:where(.about-surface) #paper #contact {
+  background: var(--w);
+  box-shadow: none
+}
+:where(.about-surface) .join-art {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 100%;
+  height: var(--fade-h);
+  pointer-events: none;
+  transform-origin: bottom;
+  display: block;
+  z-index: 1
+}
+@media(max-width:760px){
+:where(.about-surface) #paper .inside {
+  min-height: 0;
+  padding-block: 12vw max(22vw,86px)
+}
+:where(.about-surface) #paper .opening {
+  padding-bottom: 76px
+}
+:where(.about-surface) #paper #profile {
+  padding-top: 13vw
+}
+:where(.about-surface) #paper .collage {
+  background: #252526;
+  color: var(--w)
+}
+:where(.about-surface) #paper .turn {
+  color: var(--w)
+}
+:where(.about-surface) #paper .slip,:where(.about-surface) #paper .tag,:where(.about-surface) #paper .seal {
+  color: var(--k)
+}
+}
+:where(.about-surface) #paper .walk {
+  background-color: var(--w)
+}
+:where(.about-surface) #paper #desk {
+  z-index: 3
+}
+:where(.about-surface) #paper #contact {
+  position: relative;
+  z-index: 4
+}
+:where(.about-surface) #paper #stack .layer {
+  position: sticky;
+  min-height: calc(100svh - 2 * var(--strip));
+  scroll-margin-top: calc(var(--n) * var(--strip))
+}
+:where(.about-surface) #paper #stack .inside {
+  min-height: calc(100svh - 3 * var(--strip));
+  padding-block: clamp(18px,4svh,68px);
+  align-content: center
+}
+:where(.about-surface) #stack .layer header {
+  border: 0;
+  position: relative;
+  z-index: 1
+}
+:where(.about-surface) #stack .parts14 {
+  max-width: 46svh
+}
+:where(.about-surface) #stack .kin strong {
+  font-size: min(11.7vw,21svh)
+}
+:where(.about-surface) #stack .spec {
+  min-height: min(22vw,38svh)
+}
+:where(.about-surface) #stack .spec>div:first-child {
+  font-size: min(10vw,18svh)
+}
+:where(.about-surface) #stack .spec i {
+  max-width: 30svh;
+  margin-left: auto
+}
+@media(max-width:760px){
+:where(.about-surface) #paper #stack {
+  --strip: clamp(30px,5svh,41px)
+}
+:where(.about-surface) #paper #stack .inside {
+  gap: min(5vw,3.8svh);
+  padding-block: 2.8svh
+}
+:where(.about-surface) #stack .kin strong {
+  font-size: min(23vw,12svh)
+}
+:where(.about-surface) #stack .spec>div:first-child {
+  font-size: 16vw
+}
+:where(.about-surface) #stack .spec {
+  min-height: 0
+}
+:where(.about-surface) #stack .layer header small {
+  font-size: clamp(10px,2.8vw,13px)
+}
+}
+@media(max-width:760px) and (max-height:700px){
+:where(.about-surface) #paper #stack .inside {
+  gap: 2.2svh;
+  padding: 1.5svh 0 3svh
+}
+:where(.about-surface) #paper #stack h2 {
+  font-size: 10vw;
+  margin-block: .18em
+}
+:where(.about-surface) #paper #stack .inside p {
+  font-size: 14px!important;
+  line-height: 1.35
+}
+:where(.about-surface) #stack .lists button {
+  padding: .46em 0
+}
+:where(.about-surface) #stack .lists small {
+  margin-bottom: .8em
+}
+:where(.about-surface) #stack .parts14 {
+  width: 25svh
+}
+}
+@media(prefers-reduced-motion:reduce),(max-height:470px){
+:where(.about-surface) #paper #stack .layer {
+  position: relative;
+  top: 0;
+  min-height: 0
+}
+:where(.about-surface) #paper #stack .inside {
+  min-height: 0;
+  padding-block: 5vw max(80px,8vw)
+}
+}
+/* The last panel and the pixel canvas share the original ink colour. */
+:where(.about-surface) #paper #desk,:where(.about-surface) #paper #contact {
+  background: #050507;
+  color: #f6f4ef;
+  border: 0;
+  box-shadow: none
+}
+:where(.about-surface) #paper #desk {
+  padding-bottom: clamp(36px,5vw,90px)
+}
+:where(.about-surface) #paper #contact {
+  padding-top: clamp(38px,5vw,100px)
+}
+:where(.about-surface) #paper #contact a {
+  color: inherit
+}
+
+#paper #layers.walk { display:grid; grid-template-columns:1.3fr 1fr; align-items:end; gap:4vw; min-height:0; padding-block:clamp(90px,11vw,210px) clamp(64px,8vw,160px) }
+#paper #layers.walk > div { display:contents }
+#paper #layers.walk p { max-width:34ch; margin:0 0 .45em }
+@media(max-width:760px){#paper #layers.walk {grid-template-columns:1fr;gap:24px}}

@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-hand: "Edu VIC WA NT Hand", cursive;
+}
+
+/* Global micro-interactions & smooth button/card polish */
+button, a {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:hover, a:hover {
+  transform: translateY(-2px);
+}
+button:active, a:active {
+  transform: translateY(0) scale(0.98);
+}
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.abt{
+  background-color: #F7F5EF;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+.hero-portrait {
+  position: absolute;
+  left: 67%;
+  top: 45%;
+  width: min(60vw, 78svh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  touch-action: pan-y;
+  mask-image: linear-gradient(transparent, black 12% 72%, transparent 94%);
+}
+
+@media (max-aspect-ratio: 1/1), (max-width: 640px) and (orientation: portrait) {
+  .hero-portrait {
+    left: 50%;
+    top: 39%;
+    width: min(107vw, 57svh);
+  }
+  .hero-intro {top: auto; bottom: calc(20px + 7svh + 13vw); max-width: 88vw;}
+  .hero-intro p {line-height: 1.4;}
+  .hero-title h1 {font-size: 15vw;}
+}
+

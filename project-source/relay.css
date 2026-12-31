@@ -1,0 +1,22 @@
+main.relay{--accent:#5145d6;background:#f6f6fb;color:#212139}
+.relay .brand svg{color:#6256f1}.relay .tools{margin:24px 0}.relay .tools label{display:flex;align-items:center;gap:10px;min-width:0}.relay .tools input{border:0;padding-left:0;width:min(36vw,320px)}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw;align-items:start;margin:0 0 20px}
+.board section{border-radius:16px;background:#ebeaf3;padding:16px;min-width:0}
+.board section>div{margin-bottom:16px}.board h2{font-size:18px;display:flex;gap:10px;align-items:center}
+.board h2 i{display:inline-block;width:10px;height:10px;background:#786afa;border-radius:50%}.board section:nth-child(2) i{background:#eb972b}.board section:nth-child(3) i{background:#27a672}
+button.ticket{display:block;width:100%;text-align:left;border:0;padding:18px;background:#fff;box-shadow:0 3px 5px #1d18400a;margin-top:12px;border-radius:11px;overflow-wrap:anywhere}
+.ticket .row{font-size:14px;color:#64657d}.ticket h3{font-size:clamp(18px,1.45vw,30px);margin:16px 0 22px;letter-spacing:-.035em}
+.ticket small+small{font:12px G;padding:4px 11px;border-radius:20px}.High{background:#ffe3db;color:#ac391a}.Normal{background:#e6ebff;color:#4f55a0}.Low{background:#d7f4e6;color:#276248}.avatar{display:inline-grid;place-items:center;background:#ecebff;width:27px;height:27px;margin-right:9px;border-radius:50%}
+@media(max-width:720px){.board{grid-template-columns:1fr;gap:14px}.relay h1{font-size:7.8vw}.relay .tools{margin:12px 0}.board section{padding:12px}.ticket h3{margin:9px 0 16px}button.ticket{padding:14px}}
+
+main.relay{color-scheme:dark;--accent:#6551de;color:#f4f3fc;background:#101017}
+.relay .brand svg{color:#ad9cff}
+.relay select,.relay dialog{background:#1c1c28;color:#f7f5ff;border:1px solid #39384b}
+.relay input::placeholder{color:#a2a2b8}
+.relay .board section{background:#171721;border:1px solid #2a2938;border-radius:12px}
+.relay .ticket{background:#22222e;border:1px solid #343444;border-radius:8px}
+.relay .ticket .row{color:#bcbbd1}
+.relay .avatar{background:#38354f;color:#d7ceff}
+.relay .High{background:#492c33;color:#ffb59e}
+.relay .Normal{background:#333456;color:#c2c5ff}
+.relay .Low{background:#193e38;color:#90e7c6}
